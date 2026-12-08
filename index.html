@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ipoteca în timp — cât costă să amâni refinanțarea?</title>
+<meta name="description" content="Calculator pentru Moldova: cât pierzi dacă amâni refinanțarea sau reducerea ratei la ipotecă.">
+<meta name="theme-color" content="#FBF9F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232F6FED'/%3E%3Ctext x='32' y='45' font-size='34' font-family='Arial' font-weight='bold' fill='white' text-anchor='middle'%3EI%3C/text%3E%3C/svg%3E">
+<meta property="og:title" content="Ipoteca în timp — cât costă să amâni?">
+<meta property="og:description" content="Calculator: cât pierzi dacă amâni refinanțarea sau reducerea ratei la ipotecă.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bezig01.github.io/ipoteca-in-timp/">
+<meta property="og:image" content="https://bezig01.github.io/ipoteca-in-timp/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+  :root{
+    --bg:#FBF9F6;--card:#fff;--ink:#1F2933;--muted:#6B7280;--line:#E7E1D8;
+    --blue:#2F6FED;--orange:#E4572E;--soft:#F3EEE7;--green:#1F9D55;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);padding:28px 16px 48px;
+       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.45}
+  .wrap{max-width:940px;margin:0 auto}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .brand{font-size:12px;text-transform:uppercase;letter-spacing:.16em;color:var(--blue);font-weight:700}
+  .langs{display:flex;gap:4px}
+  .langs button{border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;
+                letter-spacing:.08em;padding:6px 8px;border-radius:8px;cursor:pointer}
+  .langs button.active{background:#E9F0FE;color:var(--blue)}
+  h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+  .sub{color:var(--muted);font-size:15px;max-width:700px;margin:0 0 24px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;
+        box-shadow:0 1px 2px rgba(31,41,51,.04);margin-bottom:18px}
+  .mode{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .mode button{border:1px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;
+               padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  .mode button.active{border-color:var(--blue);color:var(--blue);background:#F4F8FF}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  label{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+  input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font-size:16px;
+        color:var(--ink);background:#fff;outline:none}
+  input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,111,237,.12)}
+  input:disabled{background:#F7F4EF;color:var(--muted)}
+  .preset{margin-bottom:16px}
+  .preset-note{color:var(--muted);font-size:12px;margin-top:6px;min-height:16px}
+  .actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:16px}
+  .share{border:1px solid var(--blue);color:var(--blue);background:#fff;border-radius:999px;
+         padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer}
+  .share.done{border-color:var(--green);color:var(--green)}
+  .results{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+  .res{background:var(--soft);border-radius:12px;padding:14px}
+  .res .k{font-size:12px;color:var(--muted);margin-bottom:6px;min-height:32px}
+  .res .v{font-size:22px;font-weight:700;letter-spacing:-.02em}
+  .res .v small{font-size:12px;font-weight:500;color:var(--muted)}
+  .res.blue .v{color:var(--blue)}
+  .res.hot{background:#FDEEE9}
+  .res.hot .v{color:var(--orange)}
+  .res.green .v{color:var(--green)}
+  .breakdown{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+  .row{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid #F1ECE4;font-size:14px}
+  .row:last-child{border-bottom:0}
+  .row .l{color:var(--muted)}
+  .row .r{font-weight:600;white-space:nowrap}
+  .waiting h2{font-size:16px;margin:0 0 4px}
+  .waiting p{color:var(--muted);font-size:12.5px;margin:0 0 14px}
+  .wrow{display:grid;grid-template-columns:82px 1fr 110px;gap:10px;align-items:center;padding:7px 0;font-size:13px;cursor:pointer}
+  .wrow .bar{display:block;height:10px;border-radius:999px;background:#E9F0FE;overflow:hidden}
+  .wrow .fill{display:block;height:100%;background:var(--blue);border-radius:999px}
+  .wrow.active .fill{background:var(--orange)}
+  .wrow .val{text-align:right;font-weight:600;color:var(--ink)}
+  .wrow.active .val{color:var(--orange)}
+  .wrow .lab{color:var(--muted);white-space:nowrap}
+  .note{color:var(--muted);font-size:12px;margin-top:14px}
+  .hint{color:var(--muted);font-size:12px;margin:10px 0 0}
+  .err{color:var(--orange);font-size:13px;min-height:18px;margin-top:8px}
+  @media(max-width:760px){
+    .grid{grid-template-columns:1fr 1fr}
+    .results{grid-template-columns:1fr 1fr}
+    .breakdown{grid-template-columns:1fr}
+  }
+  @media(max-width:480px){
+    .grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <div class="brand">Ipoteca în timp</div>
+    <div class="langs" role="group" aria-label="Language">
+      <button data-lang="ru">RU</button>
+      <button data-lang="ro">RO</button>
+    </div>
+  </div>
+
+  <h1 data-i18n="h1">Сколько стоит отложить рефинансирование?</h1>
+  <p class="sub" data-i18n="sub">Если ставка уже ниже, каждый месяц ожидания — это переплата. Посчитайте, сколько теряете.</p>
+
+  <div class="card">
+    <div class="preset">
+      <label for="preset" data-i18n="presetLabel">Пресет предложения</label>
+      <select id="preset">
+        <option value="custom" data-i18n="custom">Своя ставка</option>
+        <optgroup label="Коммерческая ипотека" data-label-ru="Коммерческая ипотека" data-label-ro="Ipotecă comercială">
+          <option value="maib_post" data-rate="10.46"
+            data-label-ru="maib — коммерческая, после промо · 10,46%"
+            data-label-ro="maib — comercială, după promo · 10,46%"
+            data-note-ru="maib, после промо: 10,46% (промо 9,00% до 31.12.2026). Источник: maib.md, проверено 07.12.2026."
+            data-note-ro="maib, după promo: 10,46% (promo 9,00% până la 31.12.2026). Sursa: maib.md, verificat 07.12.2026.">maib — коммерческая, после промо · 10,46%</option>
+          <option value="maib_promo" data-rate="9.00"
+            data-label-ru="maib — коммерческая, промо · 9,00%"
+            data-label-ro="maib — comercială, promo · 9,00%"
+            data-note-ru="maib, промо-ставка до 31.12.2026: 9,00%. Для долгосрочного расчёта используйте 10,46%."
+            data-note-ro="maib, rată promo până la 31.12.2026: 9,00%. Pentru calcul pe termen lung folosiți 10,46%.">maib — коммерческая, промо · 9,00%</option>
+        </optgroup>
+        <optgroup label="Prima Casă Plus" data-label-ru="Prima Casă Plus" data-label-ro="Prima Casă Plus">
+          <option value="maib_pc" data-rate="8.66"
+            data-note-ru="maib, Prima Casă Plus: 8,66% (индекс 5,66% + маржа 3,00%). Источник: maib.md, проверено 07.12.2026."
+            data-note-ro="maib, Prima Casă Plus: 8,66% (indice 5,66% + marjă 3,00%). Sursa: maib.md, verificat 07.12.2026.">maib — Prima Casă Plus · 8,66%</option>
+          <option value="micb_pc" data-rate="8.66"
+            data-note-ru="MICB, Prima Casă Plus: 8,66%, DAE от 9,35%. Источник: micb.md, проверено 07.12.2026."
+            data-note-ro="MICB, Prima Casă Plus: 8,66%, DAE de la 9,35%. Sursa: micb.md, verificat 07.12.2026.">MICB — Prima Casă Plus · 8,66%</option>
+          <option value="otp_pc" data-rate="8.66"
+            data-note-ru="OTP, Prima Casă Plus: 8,66%, DAE 9,36%. Источник: otpbank.md, проверено 07.12.2026."
+            data-note-ro="OTP, Prima Casă Plus: 8,66%, DAE 9,36%. Sursa: otpbank.md, verificat 07.12.2026.">OTP — Prima Casă Plus · 8,66%</option>
+          <option value="vb_pc" data-rate="8.66"
+            data-note-ru="Victoriabank, Prima Casă Plus: 8,66%, DAE 9,13%. Источник: victoriabank.md, проверено 07.12.2026."
+            data-note-ro="Victoriabank, Prima Casă Plus: 8,66%, DAE 9,13%. Sursa: victoriabank.md, verificat 07.12.2026.">Victoriabank — Prima Casă Plus · 8,66%</option>
+        </optgroup>
+      </select>
+      <div class="preset-note" id="presetNote"></div>
+    </div>
+
+    <div class="mode">
+      <button data-mode="bank" id="modeBank" data-i18n="modeBank">Снижение в своём банке</button>
+      <button data-mode="refi" id="modeRefi" data-i18n="modeRefi">Рефинансирование</button>
+    </div>
+
+    <div class="grid">
+      <div>
+        <label for="balance" data-i18n="balance">Остаток долга, MDL</label>
+        <input id="balance" type="number" value="850000" min="0" step="1000">
+      </div>
+      <div>
+        <label for="months" data-i18n="months">Осталось месяцев</label>
+        <input id="months" type="number" value="216" min="1" step="1">
+      </div>
+      <div>
+        <label for="current" data-i18n="current">Текущая ставка, %</label>
+        <input id="current" type="number" value="10.0" min="0" step="0.01">
+      </div>
+      <div>
+        <label for="newRate" data-i18n="newRate">Новая ставка, %</label>
+        <input id="newRate" type="number" value="9.00" min="0" step="0.01">
+      </div>
+      <div>
+        <label for="delay" data-i18n="delay">Задержка, мес.</label>
+        <input id="delay" type="number" value="12" min="0" step="1">
+      </div>
+      <div>
+        <label for="costs" data-i18n="costs">Расходы на переход, MDL</label>
+        <input id="costs" type="number" value="12000" min="0" step="100">
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="share" id="share" data-i18n="share">Поделиться ссылкой</button>
+      <span class="err" id="err"></span>
+    </div>
+    <p class="hint" data-i18n="hint">8,66% — это Prima Casă Plus. Для коммерческой ипотеки сравнивайте с коммерческой ставкой.</p>
+  </div>
+
+  <div class="results">
+    <div class="res"><div class="k" data-i18n="payNow">Платёж сейчас</div><div class="v" id="payNow">—</div></div>
+    <div class="res blue"><div class="k" data-i18n="payNew">Платёж после</div><div class="v" id="payNew">—</div></div>
+    <div class="res green"><div class="k" data-i18n="saveMonth">Экономия в месяц</div><div class="v" id="saveMonth">—</div></div>
+    <div class="res hot"><div class="k" id="lossLabel" data-i18n="loss">Потери за 12 мес.</div><div class="v" id="loss">—</div></div>
+  </div>
+
+  <div class="card">
+    <div class="breakdown">
+      <div class="row"><span class="l" data-i18n="intNow">Переплата по процентам сейчас</span><span class="r" id="intNow">—</span></div>
+      <div class="row"><span class="l" data-i18n="intNew">Переплата после снижения</span><span class="r" id="intNew">—</span></div>
+      <div class="row"><span class="l" data-i18n="intSave">Экономия на процентах</span><span class="r" id="intSave">—</span></div>
+      <div class="row"><span class="l" data-i18n="lossInterest">Проценты за время ожидания</span><span class="r" id="lossInterest">—</span></div>
+      <div class="row"><span class="l" data-i18n="termEffect">Эффект сокращения срока</span><span class="r" id="termEffect">—</span></div>
+      <div class="row"><span class="l" data-i18n="costsRow">Расходы на переход</span><span class="r" id="costsRow">—</span></div>
+      <div class="row"><span class="l" data-i18n="net">Чистая экономия</span><span class="r" id="net">—</span></div>
+      <div class="row"><span class="l" data-i18n="breakEven">Окупаемость расходов</span><span class="r" id="breakEven">—</span></div>
+    </div>
+  </div>
+
+  <div class="card waiting">
+    <h2 data-i18n="waitTitle">Цена ожидания</h2>
+    <p data-i18n="waitSub">Сколько вы теряете, если откладываете действие на этот срок.</p>
+    <div id="waitList"></div>
+  </div>
+
+  <p class="note" data-i18n="note">Расчёт при аннуитете и том же остатке срока. Не учитывает страховки, комиссии и изменение ставки. Не является финансовой рекомендацией.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const qs = new URLSearchParams(location.search);
+
+const I18N = {
+  ru: {
+    title: "Ipoteca în timp — сколько стоит отложить рефинансирование?",
+    h1: "Сколько стоит отложить рефинансирование?",
+    sub: "Если ставка уже ниже, каждый месяц ожидания — это переплата. Посчитайте, сколько теряете.",
+    modeBank: "Снижение в своём банке",
+    modeRefi: "Рефинансирование",
+    presetLabel: "Пресет предложения",
+    custom: "Своя ставка",
+    balance: "Остаток долга, MDL",
+    months: "Осталось месяцев",
+    current: "Текущая ставка, %",
+    newRate: "Новая ставка, %",
+    delay: "Задержка, мес.",
+    costs: "Расходы на переход, MDL",
+    share: "Поделиться ссылкой",
+    copied: "Ссылка скопирована",
+    payNow: "Платёж сейчас",
+    payNew: "Платёж после",
+    saveMonth: "Экономия в месяц",
+    loss: "Потери за {d} мес.",
+    intNow: "Переплата по процентам сейчас",
+    intNew: "Переплата после снижения",
+    intSave: "Экономия на процентах",
+    lossInterest: "Проценты за время ожидания",
+    termEffect: "Эффект сокращения срока",
+    costsRow: "Расходы на переход",
+    net: "Чистая экономия",
+    breakEven: "Окупаемость расходов",
+    waitTitle: "Цена ожидания",
+    waitSub: "Сколько вы теряете, если откладываете действие на этот срок.",
+    note: "Потери — разница в общей переплате, если закончить кредит в ту же дату. Расчёт при аннуитете и постоянной ставке; не учитывает страховки, комиссии, промо-периоды и изменение ставки. Не является финансовой рекомендацией.",
+    hint: "9,00% — пример коммерческой ставки; 8,66% — Prima Casă Plus. Если ставка промо, считайте по ставке после промо — иначе экономия завышена.",
+    m1: "1 месяц", m3: "3 месяца", m6: "6 месяцев", m12: "12 месяцев", m24: "24 месяца",
+    errAmount: "Проверьте сумму, срок и ставки.",
+    errRange: "Новая ставка должна быть ниже текущей, иначе экономии нет.",
+    errDelay: "Задержка должна быть меньше оставшегося срока.",
+    forever: "не окупается",
+    noSave: "нет экономии"
+  },
+  ro: {
+    title: "Ipoteca în timp — cât costă să amâni refinanțarea?",
+    h1: "Cât costă să amâni refinanțarea?",
+    sub: "Dacă rata e deja mai mică, fiecare lună de așteptare înseamnă bani pierduți. Calculează cât.",
+    modeBank: "Reducere la propria bancă",
+    modeRefi: "Refinanțare",
+    presetLabel: "Preset ofertă",
+    custom: "Rată proprie",
+    balance: "Soldul creditului, MDL",
+    months: "Luni rămase",
+    current: "Rata actuală, %",
+    newRate: "Rata nouă, %",
+    delay: "Amânare, luni",
+    costs: "Costuri de tranziție, MDL",
+    share: "Distribuie linkul",
+    copied: "Link copiat",
+    payNow: "Plata acum",
+    payNew: "Plata după",
+    saveMonth: "Economie lunară",
+    loss: "Pierderi pentru {d} luni",
+    intNow: "Dobânda totală acum",
+    intNew: "Dobânda totală după",
+    intSave: "Economie la dobândă",
+    lossInterest: "Dobândă pentru perioada de așteptare",
+    termEffect: "Efectul termenului mai scurt",
+    costsRow: "Costuri de tranziție",
+    net: "Economie netă",
+    breakEven: "Recuperarea costurilor",
+    waitTitle: "Costul așteptării",
+    waitSub: "Cât pierzi dacă amâni acțiunea pentru această perioadă.",
+    note: "Pierderile reprezintă diferența de dobândă totală dacă închei creditul la aceeași dată. Calcul cu anuitate și rată constantă; nu include asigurări, comisioane, perioade promo sau modificarea ratei. Nu este o recomandare financiară.",
+    hint: "9,00% este un exemplu de rată comercială; 8,66% — Prima Casă Plus. Dacă rata e promoțională, calculează cu rata de după promo — altfel economia e supraestimată.",
+    m1: "1 lună", m3: "3 luni", m6: "6 luni", m12: "12 luni", m24: "24 luni",
+    errAmount: "Verifică suma, termenul și ratele.",
+    errRange: "Rata nouă trebuie să fie mai mică decât cea actuală, altfel nu există economie.",
+    errDelay: "Amânarea trebuie să fie mai mică decât termenul rămas.",
+    forever: "nu se recuperează",
+    noSave: "fără economie"
+  }
+};
+
+let lang = (() => {
+  const q = qs.get('lang');
+  if (q === 'ru' || q === 'ro') return q;
+  try { const s = localStorage.getItem('mw_lang'); if (s === 'ru' || s === 'ro') return s; } catch (e) {}
+  return (navigator.language || 'ru').toLowerCase().startsWith('ro') ? 'ro' : 'ru';
+})();
+
+const t = k => (I18N[lang] && I18N[lang][k]) || k;
+const locale = () => lang === 'ro' ? 'ro-MD' : 'ru-RU';
+const fmt = n => new Intl.NumberFormat(locale(), {maximumFractionDigits: 0}).format(n);
+const fmt2 = n => new Intl.NumberFormat(locale(), {minimumFractionDigits: 2, maximumFractionDigits: 2}).format(n);
+const fmtSigned = n => (n < 0 ? '−' : '') + fmt(Math.abs(n));
+
+let mode = qs.get('mode') === 'bank' ? 'bank' : 'refi';
+let lastCosts = '12000';
+
+function pmt(S, annual, n){
+  const r = annual / 100 / 12;
+  if (n <= 0) return 0;
+  if (Math.abs(r) < 1e-12) return S / n;
+  return S * r / (1 - Math.pow(1 + r, -n));
+}
+
+function simulate(S, annual, n, months){
+  const r = annual / 100 / 12;
+  const p = pmt(S, annual, n);
+  let bal = S, interest = 0, principal = 0;
+  const m = Math.max(0, Math.min(months, n));
+  for (let i = 0; i < m; i++){
+    const int = bal * r;
+    let prin = p - int;
+    if (prin > bal) prin = bal;
+    interest += int;
+    principal += prin;
+    bal -= prin;
+    if (bal < 0.01) { bal = 0; break; }
+  }
+  return {payment: p, interest, principal, balance: bal};
+}
+
+function delayLoss(S, n, cur, neu, costs, d){
+  const now = simulate(S, neu, n, n);
+  const wait = simulate(S, cur, n, d);
+  const rem = n - d;
+  if (rem <= 0) return 0;
+  const after = simulate(wait.balance, neu, rem, rem);
+  const interestWait = wait.interest + after.interest;
+  return interestWait - now.interest;
+}
+
+function setMode(m, init){
+  mode = m;
+  $('modeBank').classList.toggle('active', m === 'bank');
+  $('modeRefi').classList.toggle('active', m === 'refi');
+  if (m === 'bank') {
+    if ($('costs').value !== '0') lastCosts = $('costs').value;
+    $('costs').value = '0';
+  } else if (!init && $('costs').value === '0') {
+    $('costs').value = lastCosts || '12000';
+  }
+  $('costs').disabled = m === 'bank';
+  calc();
+}
+
+function updatePresetNote(){
+  const opt = $('preset').selectedOptions[0];
+  if (!opt || opt.value === 'custom') { $('presetNote').textContent = ''; return; }
+  $('presetNote').textContent = lang === 'ro' ? (opt.dataset.noteRo || '') : (opt.dataset.noteRu || '');
+}
+
+function applyPreset(){
+  const opt = $('preset').selectedOptions[0];
+  if (!opt || opt.value === 'custom') { updatePresetNote(); return; }
+  $('newRate').value = opt.dataset.rate;
+  updatePresetNote();
+  calc();
+}
+
+function setLang(l, updateUrl){
+  lang = l;
+  document.documentElement.lang = l;
+  document.title = t('title');
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const key = el.dataset.i18n;
+    let val = t(key);
+    if (key === 'loss') val = val.replace('{d}', $('delay').value || '0');
+    el.textContent = val;
+  });
+  document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('active', b.dataset.lang === l));
+  document.querySelectorAll('#preset optgroup, #preset option').forEach(el => {
+    const label = l === 'ro' ? el.dataset.labelRo : el.dataset.labelRu;
+    if (!label) return;
+    if (el.tagName === 'OPTGROUP') el.label = label; else el.textContent = label;
+  });
+  updatePresetNote();
+  try { localStorage.setItem('mw_lang', l); } catch (e) {}
+  if (updateUrl) { try { history.replaceState(null, '', buildUrl()); } catch (e) {} }
+  calc();
+}
+
+function buildUrl(){
+  const u = new URL(location.href);
+  u.hash = '';
+  u.search = '';
+  u.searchParams.set('balance', $('balance').value || '850000');
+  u.searchParams.set('months', $('months').value || '216');
+  u.searchParams.set('cur', $('current').value || '10');
+  u.searchParams.set('new', $('newRate').value || '9');
+  u.searchParams.set('delay', $('delay').value || '12');
+  u.searchParams.set('costs', $('costs').value || '0');
+  u.searchParams.set('mode', mode);
+  u.searchParams.set('lang', lang);
+  return u.toString();
+}
+
+async function copyShare(){
+  const btn = $('share');
+  try {
+    await navigator.clipboard.writeText(buildUrl());
+    btn.textContent = t('copied');
+    btn.classList.add('done');
+    setTimeout(() => { btn.textContent = t('share'); btn.classList.remove('done'); }, 1800);
+  } catch (e) {
+    window.prompt(t('share'), buildUrl());
+  }
+}
+
+function calc(){
+  const S = parseFloat($('balance').value);
+  const n = Math.round(parseFloat($('months').value));
+  const cur = parseFloat($('current').value);
+  const neu = parseFloat($('newRate').value);
+  const d = Math.max(0, Math.round(parseFloat($('delay').value) || 0));
+  const costs = mode === 'bank' ? 0 : Math.max(0, parseFloat($('costs').value) || 0);
+
+  $('err').textContent = '';
+  if (!S || S <= 0 || !n || n <= 0 || isNaN(cur) || isNaN(neu)) {
+    $('err').textContent = t('errAmount');
+    return;
+  }
+  if (d >= n) {
+    $('err').textContent = t('errDelay');
+    return;
+  }
+
+  const now = simulate(S, cur, n, n);
+  const alt = simulate(S, neu, n, n);
+  const monthly = now.payment - alt.payment;
+  const intSave = now.interest - alt.interest;
+  const net = intSave - costs;
+  const loss = delayLoss(S, n, cur, neu, costs, d);
+  const directInterest = d > 0 ? (simulate(S, cur, n, d).interest - simulate(S, neu, n, d).interest) : 0;
+  const termEffect = loss - directInterest;
+
+  $('payNow').innerHTML = fmt(now.payment) + ' <small>MDL</small>';
+  $('payNew').innerHTML = fmt(alt.payment) + ' <small>MDL</small>';
+  $('saveMonth').innerHTML = (monthly > 0 ? fmt(monthly) : '0') + ' <small>MDL</small>';
+  $('lossLabel').textContent = t('loss').replace('{d}', d);
+  $('loss').innerHTML = (loss > 0 ? fmt(loss) : '0') + ' <small>MDL</small>';
+
+  $('intNow').textContent = fmt(now.interest) + ' MDL';
+  $('intNew').textContent = fmt(alt.interest) + ' MDL';
+  $('intSave').textContent = fmt(intSave) + ' MDL';
+  $('lossInterest').textContent = fmtSigned(directInterest) + ' MDL';
+  $('termEffect').textContent = fmtSigned(termEffect) + ' MDL';
+  $('costsRow').textContent = fmt(costs) + ' MDL';
+  $('net').textContent = fmt(net) + ' MDL';
+  $('breakEven').textContent = (monthly > 0 && costs > 0) ? Math.ceil(costs / monthly) + ' ' + (lang === 'ro' ? 'luni' : 'мес.') : (costs > 0 ? t('forever') : '0');
+
+  if (neu >= cur && monthly <= 0) {
+    $('err').textContent = t('errRange');
+  }
+
+  renderWait(S, n, cur, neu, costs, d);
+  try { history.replaceState(null, '', buildUrl()); } catch (e) {}
+}
+
+function renderWait(S, n, cur, neu, costs, selected){
+  const list = $('waitList');
+  const items = [[1,'m1'],[3,'m3'],[6,'m6'],[12,'m12'],[24,'m24']];
+  const vals = items.map(([d]) => Math.max(0, delayLoss(S, n, cur, neu, costs, d)));
+  const max = Math.max(...vals, 1);
+  list.innerHTML = '';
+  items.forEach(([d, key], i) => {
+    const row = document.createElement('div');
+    row.className = 'wrow' + (d === selected ? ' active' : '');
+    row.innerHTML = `<span class="lab">${t(key)}</span>
+      <span class="bar"><span class="fill" style="width:${(vals[i]/max*100).toFixed(1)}%"></span></span>
+      <span class="val">${fmt(vals[i])} MDL</span>`;
+    row.addEventListener('click', () => { $('delay').value = d; calc(); });
+    list.appendChild(row);
+  });
+}
+
+function applyParams(){
+  const map = {balance:'balance', months:'months', cur:'current', new:'newRate', delay:'delay', costs:'costs'};
+  for (const [q, id] of Object.entries(map)) {
+    const v = qs.get(q);
+    if (v !== null && v !== '' && !isNaN(parseFloat(v))) $(id).value = v;
+  }
+}
+
+document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang, true)));
+$('preset').addEventListener('change', applyPreset);
+$('newRate').addEventListener('input', () => { if ($('preset').value !== 'custom') { $('preset').value = 'custom'; updatePresetNote(); } });
+['balance','months','current','newRate','delay','costs'].forEach(id => $(id).addEventListener('input', calc));
+$('share').addEventListener('click', copyShare);
+
+applyParams();
+setMode(mode, true);
+setLang(lang, false);
+</script>
+</body>
+</html>
